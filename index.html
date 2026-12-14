@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОДИН ПАТРОН</title>
+<meta name="description" content="Браузерный 3D-хоррор-шутер: один патрон на всех, и пулю придётся забирать из тех, в кого вы стреляли.">
+<meta property="og:title" content="ОДИН ПАТРОН">
+<meta property="og:description" content="Одна пуля. Семь смотрителей. За пулей придётся идти в темноту.">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="boot"><span>СБОРКА ПОДВАЛА…</span><i></i></div>
+
+<div id="hud" class="hidden">
+  <div id="topLeft">
+    <div class="num"><span id="killsNum">0</span><s>/</s><span id="killsMax">7</span></div>
+    <div class="lbl">СМОТРИТЕЛЕЙ УБРАНО</div>
+  </div>
+
+  <div id="marker" class="hidden"><div class="m-arrow"></div><div class="m-dist" id="mDist">0 м</div></div>
+
+  <div id="crosshair"><div class="ch-dot"></div></div>
+
+  <div id="prompt" class="hidden">
+    <div class="key">E</div>
+    <div class="txt">ЗАБРАТЬ ПАТРОН</div>
+    <div class="bar"><i id="promptFill"></i></div>
+  </div>
+
+  <div id="bottomLeft">
+    <div class="lbl">ФОНАРЬ</div>
+    <div class="cell"><i id="batFill"></i></div>
+  </div>
+
+  <div id="bottomRight">
+    <div class="lbl">БАРАБАН</div>
+    <div id="chamber"><i id="chamberDot"></i></div>
+  </div>
+
+  <div id="hint"></div>
+</div>
+
+<div id="threat"></div>
+
+<div id="title" class="screen">
+  <div class="wrap">
+    <h1>ОДИН<br>ПАТРОН</h1>
+    <p class="lede">У вас одна пуля. Пуля всегда возвращается — но забрать её придётся там, где она осталась.</p>
+    <div class="keys">
+      <div><b>WASD</b> идти</div>
+      <div><b>SHIFT</b> бежать</div>
+      <div><b>ЛКМ</b> выстрел</div>
+      <div><b>ПКМ</b> задержать дыхание</div>
+      <div><b>F</b> фонарь</div>
+      <div><b>E</b> забрать патрон</div>
+    </div>
+    <button id="startBtn">ВОЙТИ В ПОДВАЛ</button>
+    <p class="foot">Семь смотрителей. Конец коридора — за вашей спиной.</p>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="wrap center">
+    <h2>ПАУЗА</h2>
+    <p class="lede">Клик — вернуться.</p>
+    <button id="resumeBtn">ПРОДОЛЖИТЬ</button>
+  </div>
+</div>
+
+<div id="dead" class="screen hidden">
+  <div class="wrap center">
+    <h2 class="bad">ВАС ВЗЯЛИ</h2>
+    <p class="lede" id="deadLine">Смотрители не торопятся. Они просто идут.</p>
+    <button id="retryBtn">ЕЩЁ РАЗ</button>
+  </div>
+</div>
+
+<div id="win" class="screen hidden">
+  <div class="wrap center">
+    <h2 class="good">ТИШИНА</h2>
+    <p class="lede">Вы дошли до двери. Патрон в барабане — последний.</p>
+    <div class="stats" id="winStats"></div>
+    <button id="againBtn">ЕЩЁ РАЗ</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
