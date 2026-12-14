@@ -761,6 +761,12 @@ function update(dt, t) {
     updateCombatFeedback(dt);
   } else if (state.mode === 'dead' && player.shake > 0.02) {
     player.shake *= 1 - Math.min(1, dt * 2.2);
+  } else if (state.mode === 'title') {
+    // живой фон на титульном экране: лёгкий дрейф и фонарь
+    player.flashOn = true;
+    player.battery = 1;
+    player.yaw = Math.sin(t * 0.09) * 0.11;
+    player.pitch = 0.035 + Math.sin(t * 0.062) * 0.02;
   }
 
   updateCamera(dt);
